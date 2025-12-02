@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Title halaman -->
+    <title>Manajemen Anggota</title>
+
+    <!-- Import file CSS untuk styling halaman -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/theme-perpus.css}"/>
+</head>
+
+<!-- Menggunakan class tema perpustakaan -->
+<body class="theme-perpus"> 
+    
+    <!-- Load navbar dari fragment Thymeleaf -->
+    <header th:replace="~{fragments :: navbar-perpus-modern}"></header>
+
+    <div class="container">
+        
+        <!-- BAGIAN TABEL DAFTAR ANGGOTA -->
+        <div class="table-container">
+            <h3>Daftar Anggota</h3>
+
+            <!-- Tabel utama -->
+            <table class="styled-table">
+                <thead>
+                    <!-- Header kolom tabel -->
+                    <tr>
+                        <th>ID Anggota</th>
+                        <th>Nama</th>
+                        <th>Password</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Looping data anggota dari controller -->
+                    <tr th:each="a : ${listAnggota}">
+                        <td th:text="${a.anggotaId}"></td>
+                        <td th:text="${a.nama}"></td>
+
+                        <!-- Password disembunyikan -->
+                        <td>********</td> 
+
+                        <td>
+                            <!-- Link edit -->
+                            <a th:href="@{/anggota/edit/{id}(id=${a.anggotaId})}">Edit</a>
+
+                            <!-- Link delete dengan konfirmasi -->
+                            <a th:href="@{/anggota/delete/{id}(id=${a.anggotaId})}" onclick="return confirm('Yakin hapus data ini?')">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BAGIAN FORM TAMBAH / EDIT ANGGOTA -->
+        <div class="form-management-container">
+
+            <!-- Judul form bergantung pada mode tambah/edit -->
+            <h2 th:text="${anggota.anggotaId == null} ? 'Tambah Anggota Baru' : 'Edit Anggota'">Manajemen Anggota</h2>
+            
+            <!-- Form dengan binding ke object anggota -->
+            <form th:action="@{/anggota/save}" method="post" th:object="${anggota}" class="form-group-modern">
+                
+                <!-- Input ID Anggota -->
+                <label class="form-label">ID Anggota</label>
+
+                <!-- th:readonly membuat field tidak bisa diedit saat mode edit -->
+                <input type="text" th:field="*{anggotaId}" th:readonly="${anggota.anggotaId != null}" required />
+
+                <!-- Input nama anggota -->
+                <label class="form-label">Nama</label>
+                <input type="text" th:field="*{nama}" required />
+                
+                <!-- Input password -->
+                <label class="form-label">Password</label>
+                <input type="password" th:field="*{password}" required />
+                
+                <!-- Tombol submit -->
+                <div class="btn-container-modern">
+                    <button type="submit" class="btn-form add">Add / Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

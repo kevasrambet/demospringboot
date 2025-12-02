@@ -1,0 +1,126 @@
+/* Background full page  */
+body.login-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    /* Gradasi Merah Gelap Elegan */
+    background: linear-gradient(135deg, #740001 0%, #300000 100%); 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card Login (Kartu Transparan) */
+.login-card {
+    width: 420px;
+    padding: 35px 40px;
+    /* Glassmorphism Effect */
+    background: rgba(255, 255, 255, 0.15); /* Lebih transparan */
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Border lebih jelas */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); 
+    animation: fadeIn 0.8s ease-in-out;
+    color: white; /* Default text color is white */
+}
+
+/* Animasi muncul (Tidak Berubah) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+.login-title {
+    margin: 0;
+    text-align: center;
+    color: #4CAF50; /* Aksen Hijau Serasi */
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Garis bawah judul */
+.underline {
+    width: 120px;
+    height: 3px;
+    background: #4CAF50; /* Aksen Hijau */
+    margin: 10px auto 25px;
+    border-radius: 5px;
+}
+
+/* Label */
+.login-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+    color: #f1f1f1; /* Label Putih */
+}
+
+/* Input box */
+.login-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2); /* Input gelap semi-transparan */
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: white; /* Teks input putih */
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.login-input:focus {
+    border-color: #4CAF50; /* Border focus Hijau */
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Tombol Login */
+.login-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #4CAF50; /* Tombol Hijau Kontras */
+    color: #000; /* Teks Hitam */
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.login-button:hover {
+    background: #3e8e41;
+    transform: translateY(-2px);
+}
+
+/* Error message */
+.login-error {
+    color: #ff6347; /* Warna merah muda untuk error */
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* Link Register */
+.register-text {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.register-link {
+    color: #ffc107; /* Link Kuning/Emas */
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}

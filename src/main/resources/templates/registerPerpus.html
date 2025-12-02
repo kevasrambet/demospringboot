@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Daftar Anggota Baru</title>
+
+    <!-- Load stylesheet untuk halaman login/registrasi modern -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/login-modern.css}" />
+</head>
+
+<body class="login-page">
+
+    <!-- Card utama untuk form registrasi -->
+    <div class="login-card">
+
+        <!-- Judul halaman registrasi -->
+        <h2 class="login-title">Daftar Anggota Baru</h2>
+        <div class="underline"></div>
+
+        <!-- Form untuk submit data anggota baru -->
+        <form th:action="@{/registerPerpus/save}" method="post" th:object="${anggota}" class="login-form">
+
+            <!-- Input ID anggota -->
+            <label class="login-label">Buat ID Anggota</label>
+            <input type="text" th:field="*{anggotaId}" class="login-input" placeholder="Contoh: A002" required />
+
+            <!-- Input nama lengkap -->
+            <label class="login-label">Nama Lengkap</label>
+            <input type="text" th:field="*{nama}" class="login-input" placeholder="Nama Anda" required />
+
+            <!-- Input password -->
+            <label class="login-label">Buat Password</label>
+            <input type="password" th:field="*{password}" class="login-input" required />
+
+            <!-- Tombol submit registrasi -->
+            <button type="submit" class="login-button">DAFTAR SEKARANG</button>
+
+            <!-- Tautan jika user sudah punya akun -->
+            <p class="register-text">
+                Sudah punya akun? 
+                <a th:href="@{/loginPerpus}" class="register-link">Login disini</a>
+            </p>
+
+            <!-- Menampilkan error jika ada -->
+            <div th:if="${error}" class="login-error" th:text="${error}"></div>
+
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manajemen Buku</title>
+
+    <!-- Memuat file CSS untuk styling halaman -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/theme-perpus.css}"/>
+</head>
+
+<body class="theme-perpus">
+    
+    <!-- Memanggil navbar dari fragment Thymeleaf -->
+    <header th:replace="~{fragments :: navbar-perpus-modern}"></header>
+
+    <div class="container">
+
+        <!-- ================= TABEL DAFTAR BUKU ================= -->
+        <div class="table-container">
+
+            <!-- Judul bagian tabel -->
+            <h3>Daftar Buku</h3>
+
+            <!-- Tabel dengan styling khusus -->
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Judul</th>
+                        <th>Tahun</th>
+                        <th>Kode Item</th>
+                        <th>Penulis</th>
+                        <th>Jml Halaman</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Looping seluruh data buku dari controller -->
+                    <tr th:each="b : ${listBuku}">
+                        <!-- Menampilkan setiap field dari objek buku -->
+                        <td th:text="${b.id}"></td>
+                        <td th:text="${b.judul}"></td>
+                        <td th:text="${b.tahunTerbit}"></td>
+                        <td th:text="${b.kodeItem}"></td>
+                        <td th:text="${b.penulis}"></td>
+                        <td th:text="${b.jumlahHalaman}"></td>
+
+                        <!-- Tombol Edit & Delete untuk setiap baris -->
+                        <td>
+                            <!-- Link ke halaman edit -->
+                            <a th:href="@{/buku/edit/{id}(id=${b.id})}">Edit</a>
+
+                            <!-- Link delete dengan konfirmasi -->
+                            <a th:href="@{/buku/delete/{id}(id=${b.id})}" onclick="return confirm('Yakin?')">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= FORM TAMBAH / EDIT BUKU ================= -->
+        <div class="form-management-container">
+
+            <!-- Judul form berubah otomatis: Tambah Buku atau Edit Buku -->
+            <h2 th:text="${buku.id == null} ? 'Tambah Buku' : 'Edit Buku'">Manajemen Buku</h2>
+
+            <!-- Form untuk menyimpan data buku -->
+            <form th:action="@{/buku/save}" method="post" th:object="${buku}" class="form-group-modern">
+
+                <!-- Hidden ID untuk mode edit -->
+                <input type="hidden" th:field="*{id}" />
+
+                <!-- Input Judul Buku -->
+                <label class="form-label">Judul</label>
+                <input type="text" th:field="*{judul}" required />
+
+                <!-- Input Tahun Terbit -->
+                <label class="form-label">Tahun Terbit</label>
+                <input type="number" th:field="*{tahunTerbit}" required />
+
+                <!-- Input Kode Item -->
+                <label class="form-label">Kode Item</label>
+                <input type="text" th:field="*{kodeItem}" required />
+
+                <!-- Garis pemisah antar section -->
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+
+                <!-- Input Penulis -->
+                <label class="form-label">Penulis</label>
+                <input type="text" th:field="*{penulis}" required />
+
+                <!-- Input Jumlah Halaman -->
+                <label class="form-label">Jumlah Halaman</label>
+                <input type="number" th:field="*{jumlahHalaman}" required />
+
+                <!-- Tombol submit -->
+                <div class="btn-container-modern">
+                    <button type="submit" class="btn-form add">Add / Save</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

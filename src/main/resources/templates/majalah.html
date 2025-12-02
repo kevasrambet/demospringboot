@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manajemen Majalah</title>
+
+    <!-- Load CSS utama untuk layout halaman -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+
+    <!-- CSS untuk tabel (Daftar Majalah) -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+
+    <!-- CSS untuk form input -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+
+    <!-- CSS tema perpustakaan modern -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/theme-perpus.css}" />
+</head>
+
+<body class="theme-perpus">
+
+    <!-- Menyisipkan navbar modern dari fragments.html -->
+    <header th:replace="~{fragments :: navbar-perpus-modern}"></header>
+
+    <div class="container">
+
+        <!-- ===================== TABEL DAFTAR MAJALAH ===================== -->
+        <div class="table-container">
+
+            <!-- Judul tabel -->
+            <h3>Daftar Majalah</h3>
+
+            <!-- Tabel styled menggunakan table.css -->
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Judul</th>
+                        <th>Tahun</th>
+                        <th>Kode Item</th>
+                        <th>Penerbit</th>
+                        <th>Edisi</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Melakukan looping setiap item majalah -->
+                    <tr th:each="m : ${listMajalah}">
+                        <td th:text="${m.id}"></td>
+                        <td th:text="${m.judul}"></td>
+                        <td th:text="${m.tahunTerbit}"></td>
+                        <td th:text="${m.kodeItem}"></td>
+                        <td th:text="${m.penerbit}"></td>
+                        <td th:text="${m.edisi}"></td>
+
+                        <!-- Tombol Edit & Delete -->
+                        <td>
+                            <a th:href="@{/majalah/edit/{id}(id=${m.id})}">Edit</a>
+                            <a th:href="@{/majalah/delete/{id}(id=${m.id})}" onclick="return confirm('Yakin?')">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===================== FORM TAMBAH / EDIT MAJALAH ===================== -->
+        <div class="form-management-container">
+
+            <!-- Judul form dinamis (Tambah / Edit) -->
+            <h2 th:text="${majalah.id == null} ? 'Tambah Majalah' : 'Edit Majalah'">
+                Manajemen Majalah
+            </h2>
+
+            <!-- Form untuk tambah/edit data majalah -->
+            <form th:action="@{/majalah/save}" method="post" th:object="${majalah}" class="form-group-modern">
+
+                <!-- Hidden ID (untuk update data) -->
+                <input type="hidden" th:field="*{id}" />
+
+                <!-- Input judul majalah -->
+                <label class="form-label">Judul</label>
+                <input type="text" th:field="*{judul}" required />
+
+                <!-- Input tahun terbit -->
+                <label class="form-label">Tahun Terbit</label>
+                <input type="number" th:field="*{tahunTerbit}" required />
+
+                <!-- Input kode item -->
+                <label class="form-label">Kode Item</label>
+                <input type="text" th:field="*{kodeItem}" required />
+
+                <!-- Garis pemisah antar bagian -->
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+
+                <!-- Input penerbit -->
+                <label class="form-label">Penerbit</label>
+                <input type="text" th:field="*{penerbit}" required />
+
+                <!-- Input edisi -->
+                <label class="form-label">Edisi (Angka)</label>
+                <input type="number" th:field="*{edisi}" required />
+
+                <!-- Tombol submit -->
+                <div class="btn-container-modern">
+                    <button type="submit" class="btn-form add">Add / Save</button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

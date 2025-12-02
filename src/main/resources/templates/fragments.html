@@ -1,0 +1,43 @@
+<nav class="navbar-perpus-modern" th:fragment="navbar-perpus-modern">
+    
+    <!-- Bagian kiri navbar: logo + menu -->
+    <div class="nav-left">
+
+        <!-- Logo perpustakaan, klik menuju halaman buku -->
+        <div class="nav-logo">
+            <a th:href="@{/buku}">Perpus UNTAR</a> 
+        </div>
+        
+        <!-- Menu navigasi utama -->
+        <ul class="nav-menu">
+
+            <!-- Link menuju halaman daftar buku -->
+            <li><a th:href="@{/buku}">Buku</a></li>
+
+            <!-- Link menuju daftar majalah -->
+            <li><a th:href="@{/majalah}">Majalah</a></li>
+
+            <!-- Link menuju buku digital -->
+            <li><a th:href="@{/bukudigital}">Buku Digital</a></li>
+
+            <!-- Link menuju transaksi peminjaman -->
+            <li><a th:href="@{/transaksi}">Transaksi</a></li>
+
+            <!-- Link menuju daftar anggota -->
+            <li><a th:href="@{/anggota}">Anggota</a></li>
+
+        </ul>
+    </div>
+    
+    <!-- Bagian kanan navbar: informasi user + tombol logout -->
+    <div class="nav-right">
+
+        <!-- Menampilkan nama pengguna yang login -->
+        <div class="nav-user">
+            Hallo!!, <span th:text="${logAnggota?.getNama()}">Anggota</span>
+        </div>
+
+        <!-- Tombol logout -->
+        <a th:href="@{/logoutPerpus}" class="nav-logout-btn">Logout</a>
+    </div>
+</nav>

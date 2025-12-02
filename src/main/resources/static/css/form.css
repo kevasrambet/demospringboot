@@ -1,0 +1,117 @@
+/*
+ * FORM CSS - PREMIUM DARK STYLE
+ * Cocok dengan Tabel Dark Premium Anda
+ */
+
+.form-management-container {
+    background: #fd5d00bb; 
+    padding: 35px 45px;
+    border-radius: 12px;
+    
+    /* Shadow tebal untuk efek mengambang */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    
+    box-sizing: border-box;
+    color: #e0e0e0;
+    margin-top: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Border sangat halus */
+}
+
+.form-management-container h2 {
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #00d1b2; /* Warna Teal Neon (Menyala) */
+    border-bottom: 2px solid #009879;
+    padding-bottom: 15px;
+    font-family: 'Segoe UI', sans-serif;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* 2. Mengatur label */
+.form-management-container .form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #b0b3b8; /* Abu-abu terang agar nyaman di mata */
+    font-size: 0.95em;
+}
+
+/* 3. Mengatur input field */
+.form-management-container .form-group-modern input[type="text"],
+.form-management-container .form-group-modern input[type="number"],
+.form-management-container .form-group-modern input[type="password"],
+.form-management-container select {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 25px;
+    
+    /* Input lebih gelap dari kartu */
+    background-color: #1a1f2b; 
+    color: #ffffff;
+    
+    border: 1px solid #444c63; 
+    border-radius: 8px;
+    box-sizing: border-box; 
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+/* Efek saat Input diklik (Glow) */
+.form-management-container .form-group-modern input:focus,
+.form-management-container select:focus {
+    border-color: #00d1b2; /* Border jadi Teal */
+    box-shadow: 0 0 10px rgba(0, 209, 178, 0.25); /* Efek cahaya/glow */
+    outline: none;
+    background-color: #151922; /* Sedikit lebih gelap lagi */
+}
+
+/* 4. Tombol Modern */
+.btn-container-modern {
+    text-align: right; /* Tombol di kanan terlihat lebih profesional */
+    margin-top: 10px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Garis pemisah halus */
+}
+
+.btn-form {
+    color: white;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 50px; /* Bentuk pil (bulat lonjong) */
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-left: 15px;
+}
+
+/* Efek tekan tombol */
+.btn-form:hover {
+    transform: translateY(-3px); /* Naik sedikit */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Bayangan */
+    opacity: 0.9;
+}
+
+/* Warna Tombol Gradient */
+.btn-form.add {
+    background: linear-gradient(135deg, #009879, #00d1b2); /* Gradasi Hijau-Teal */
+}
+
+.btn-form.edit {
+    background: linear-gradient(135deg, #0056b3, #007bff); /* Gradasi Biru */
+}
+
+.btn-form.delete {
+    background: linear-gradient(135deg, #c82333, #dc3545); /* Gradasi Merah */
+}
+
+/* Validasi */
+#warning {
+    font-size: 0.85em;
+    margin-top: -20px;
+    margin-bottom: 20px;
+}

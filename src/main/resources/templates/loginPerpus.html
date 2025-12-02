@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Perpustakaan</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/login-modern.css}" />
+</head>
+
+<body class="login-page">
+
+    <div class="login-card">
+
+        <!-- Judul Login -->
+        <h2 class="login-title">Login Perpustakaan UNTAR </h2>
+        <div class="underline"></div>
+
+        <!-- Form Login -->
+        <form th:action="@{/validateLoginPerpus}" method="post" class="login-form">
+
+            <label class="login-label">ID Anggota</label>
+            <input type="text" name="anggotaId" class="login-input" required />
+
+            <label class="login-label">Password</label>
+            <input type="password" name="password" class="login-input" required />
+
+            <!-- Tombol Login -->
+            <button type="submit" class="login-button">LOGIN</button>
+
+            <!-- Error -->
+            <div th:if="${error}" class="login-error" th:text="${error}">ID atau password salah!</div>
+
+            <!-- Register -->
+            <p class="register-text">
+                Belum punya akun? 
+                <a th:href="@{/registerPerpus}" class="register-link">Daftar disini</a>
+            </p>
+
+        </form>
+    </div>
+
+</body>
+</html>

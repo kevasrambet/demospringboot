@@ -1,0 +1,75 @@
+/*
+ *  TABLE CSS
+ */
+
+.styled-table {
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.95em;
+    font-family: Arial, sans-serif;
+    width: 100%;
+    
+    /* Efek Card dan Shadow */
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4); 
+    border-radius: 12px;
+    overflow: hidden; 
+    
+    /* Warna Dasar Tabel (Dark) */
+    background-color: #2a2f4a; 
+    color: #f1f1f1;
+}
+
+/* 1. Table Header */
+.styled-table thead tr {
+    /* Warna Navy Accent yang Kontras */
+    background-color: #3e5a70; 
+    color: #ffffff;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #009879; /* Garis aksen Teal */
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 15px 25px;
+    text-align: left;
+    border-right: 1px solid rgba(255, 255, 255, 0.08); /* Garis vertikal halus */
+}
+
+/* 2. Table Body (Rows) */
+.styled-table tbody tr {
+    /* Background rows sedikit lebih gelap dari container */
+    background-color: #24293e; 
+    color: #e0e0e0;
+    transition: background-color 0.3s ease;
+}
+
+/* Belang-seling  */
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #202434; /* Stripe yang lebih gelap */
+}
+
+/* Efek Hover  */
+.styled-table tbody tr:hover {
+    background-color: #3a3f5a; 
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* 3. Link Style */
+.styled-table tbody tr a {
+    color: #00d1b2; /* Aksen Teal/Cyan */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.styled-table tbody tr a:hover {
+    color: #ffc107; /* Aksen Kuning saat hover */
+    text-decoration: underline;
+}
+
+/* Hapus border bawah yang tebal */
+.styled-table tbody tr:last-of-type {
+    border-bottom: none;
+}

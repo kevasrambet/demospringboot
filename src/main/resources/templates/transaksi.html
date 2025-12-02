@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Halaman transaksi peminjaman perpustakaan -->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transaksi Peminjaman</title>
+
+    <!-- Load stylesheet utama -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/home.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/table.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/theme-perpus.css}" />
+</head>
+<body class="theme-perpus">
+
+    <!-- Navbar modern (diambil dari fragment Thymeleaf) -->
+    <header th:replace="~{fragments :: navbar-perpus-modern}"></header>
+
+    <div class="container">
+
+        <!-- Bagian tabel riwayat transaksi -->
+        <div class="table-container">
+            <h3>Riwayat Peminjaman</h3>
+
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>ID Transaksi</th>
+                        <th>Peminjam</th>
+                        <th>Buku/Item</th>
+                        <th>Tgl Pinjam</th>
+                        <th>Tgl Kembali</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Loop untuk menampilkan semua transaksi -->
+                    <tr th:each="trx : ${transaksiList}">
+                        <td th:text="${trx.idTransaksi}"></td>
+
+                        <!-- Nama anggota peminjam -->
+                        <td th:text="${trx.anggota?.getNama()}"></td>
+
+                        <!-- Judul item yang dipinjam -->
+                        <td th:text="${trx.itemPerpustakaan?.getJudul()}"></td>
+                        
+                        <!-- Format tanggal pinjam -->
+                        <td th:text="${#dates.format(trx.tanggalPinjam, 'dd-MM-yyyy')}"></td>
+
+                        <!-- Format tanggal kembali -->
+                        <td th:text="${#dates.format(trx.tanggalKembali, 'dd-MM-yyyy')}"></td>
+                        
+                        <td>
+                            <!-- Tombol delete dengan konfirmasi -->
+                            <a th:href="@{/transaksi/delete/{id}(id=${trx.idTransaksi})}" onclick="return confirm('Hapus data?')">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bagian form input transaksi peminjaman baru -->
+        <div class="form-management-container">
+            <h2>Catat Peminjaman Baru</h2>
+
+            <!-- Form submit data transaksi -->
+            <form th:action="@{/transaksi/save}" method="post" th:object="${transaksi}" class="form-group-modern">
+                
+                <!-- Input ID transaksi -->
+                <label class="form-label">ID Transaksi</label>
+                <input type="text" th:field="*{idTransaksi}" required placeholder="Contoh: TRX001"/>
+
+                <!-- Pilihan anggota perpustakaan -->
+                <label class="form-label">Peminjam (Anggota)</label>
+                <select th:field="*{anggota}" class="form-control" style="width:100%; padding: 10px; margin-bottom: 15px;">
+                    <option value="">-- Pilih Anggota --</option>
+
+                    <!-- Loop dropdown anggota -->
+                    <option th:each="a : ${listAnggota}" 
+                            th:value="${a.anggotaId}" 
+                            th:text="${a.nama}"></option>
+                </select>
+
+                <!-- Pilihan buku/item perpustakaan -->
+                <label class="form-label">Buku/Item yang Dipinjam</label>
+<select th:field="*{itemPerpustakaan}" class="form-control" style="width:100%; padding: 10px; margin-bottom: 15px;">
+    <option value="">-- Pilih Item --</option>
+    
+    <!-- Loop dropdown item -->
+    <option th:each="item : ${listItems}" 
+            th:value="${item.id}" 
+            th:text="${item.judul} + ' (' + ${item.kodeItem} + ')'"></option>
+</select>
+
+                <!-- Input tanggal pinjam -->
+                <label class="form-label">Tanggal Pinjam</label>
+                <input type="date" th:field="*{tanggalPinjam}" required />
+
+                <!-- Input tanggal kembali rencana -->
+                <label class="form-label">Tanggal Kembali (Rencana)</label>
+                <input type="date" th:field="*{tanggalKembali}" />
+
+                <!-- Tombol simpan -->
+                <div class="btn-container-modern">
+                    <button type="submit" class="btn-form add">Simpan Transaksi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

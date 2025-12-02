@@ -1,0 +1,92 @@
+
+/* 1. Latar belakang utama */
+body.theme-perpus {
+    background-color: #b41f0e; 
+    color: #e0e0e0; 
+}
+
+/* 2. Navbar (Header) */
+.theme-perpus .navbar-perpus-modern {
+    background-color: #24293e; /* Kartu gelap (lebih terang dari body) */
+    border-bottom: 1px solid #3a3f5a;
+    padding: 15px 5%;
+}
+.theme-perpus .nav-logo a { color: #ffffff; }
+.theme-perpus .nav-menu a { color: #c0c0c0; }
+.theme-perpus .nav-menu a:hover { color: #00d1b2; } 
+.theme-perpus .nav-user { color: #c0c0c0; }
+.theme-perpus .nav-user span { color: #ffffff; }
+
+/* 3. Tombol Logout (Menyesuaikan header) */
+.theme-perpus .nav-logout-btn {
+    background-color: #009879; 
+    color: #ffffff;
+    border: none;
+}
+.theme-perpus .nav-logout-btn:hover {
+    background-color: #00d1b2;
+}
+
+/* 4. Konten */
+.theme-perpus .container {
+    background-color: #24293e; /* Warna kartu yang sama dengan navbar */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* 5. Judul di dalam Form dan Tabel */
+.theme-perpus .form-management-container h2,
+.theme-perpus .table-container h3 {
+    color: #00d1b2; 
+    border-bottom-color: #009879;
+}
+
+/* 6. Form (Input Fields) */
+/* 6. Form (Input Fields) */
+.theme-perpus .form-label { 
+    color: #c0c0c0; /* Label tetap abu-abu muda */
+}
+.theme-perpus .form-group-modern input[type="text"],
+.theme-perpus .form-group-modern input[type="number"] {
+    
+    /* KOREKSI: 
+      Mengganti background menjadi terang dan teks menjadi gelap
+    */
+    background-color: #f0f2f5; 
+    color: #1a1f2b; /* Teks input jadi gelap */
+    border: 1px solid #ddd; /* Border terang */
+}
+.theme-perpus .form-group-modern input:focus {
+    border-color: #009879; /* Highlight hijau saat di-klik */
+    outline: none;
+}
+.theme-perpus .btn-container-modern {
+    border-top: 1px solid #3a3f5a; /* Garis pemisah */
+}
+.theme-perpus .btn-form.add {
+     background-color: #009879; /* Tombol hijau */
+}
+.theme-perpus .btn-form.add:hover {
+     background-color: #00d1b2;
+}
+
+
+/* 7. Tabel (Header sudah hijau, hanya ubah body) */
+.theme-perpus .styled-table {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+.theme-perpus .styled-table tbody tr {
+    border-bottom: 1px solid #3a3f5a;
+}
+/* Baris belang-seling gelap */
+.theme-perpus .styled-table tbody tr:nth-of-type(even) {
+    background-color: #2a2f4a; 
+}
+.theme-perpus .styled-table tbody tr:hover {
+    background-color: #3a3f5a; /* Efek hover */
+}
+.theme-perpus .styled-table tbody tr td { 
+    color: #e0e0e0; /* Teks tabel jadi abu-abu muda */
+}
+.theme-perpus .styled-table tbody tr td a { 
+    color: #00d1b2; /* Link Edit/Delete jadi teal */
+}   
